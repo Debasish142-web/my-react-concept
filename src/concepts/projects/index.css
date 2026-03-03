@@ -1,0 +1,748 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing:border-box ;
+}
+html {
+  scroll-behavior:smooth;
+}
+#home{
+    scroll-margin-top: 77px;
+}
+#about {
+  scroll-margin-top: 90px;
+}
+#project{
+    scroll-margin-top: 78px;
+}
+#get{
+    scroll-margin-top: 78px;
+}
+.main{
+    width: 100%;
+    height: auto;
+    background-color:rgba(228, 213, 252, 0.865); 
+}
+nav{
+    height: 70px;
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around; 
+    position: sticky;
+    top: 10px;
+    margin: 0 auto;
+    background-color:rgba(105, 14, 251, 0.779);
+    border-bottom: 1px solid gray;
+    box-shadow: 1px 2px 20px -5px black;
+    z-index: 5;
+    border-radius: 50px;
+}
+.myname{
+    width: 200px;
+    height: 100%;
+    font-size: 25px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-family:Arial, Helvetica, sans-serif;
+    color: white;
+}
+.Links{
+    height: 100%;
+    width: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+    position: relative;
+}
+.nav-link{
+  position: relative;
+  text-decoration: none;
+  color: white;
+  font-size: 15px;
+  font-weight: 900;
+  border-radius: 6px;
+  transition: 0.3s;
+  padding: 5px 5px;
+  text-transform: uppercase;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: white;
+  transition: all 0.4s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+.download-btn{
+    height: 48px;
+    width: 10%;
+    border: none;
+    border-radius: 10px;
+    font-weight: bolder;
+    color: whitesmoke;
+    background-color: rgb(46, 4, 113);
+    transition: all 0.5s;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    align-items: center;
+    text-decoration: none;
+}
+
+.download-btn:hover{
+    color: rgb(16, 15, 15);
+    background-color: #f7f091;
+    cursor: pointer;
+}
+.butt{
+    height: 50%;
+    width: 10%;
+    position: relative;
+    bottom: -15px;
+    border: none;
+    background-color: transparent;
+    color: grey;
+    font-size: 20px;
+}
+.butt:hover{
+    text-decoration: underline;
+     text-decoration-color: rgb(87, 87, 202);
+     color:rgb(87, 87, 202) ;
+}
+#cvicon{
+    
+    padding-left: 10px;
+    position: relative;
+    top: 6px;
+}
+/* HOME PAGE CSSS----------------------------------------  */
+
+.home_page{
+    display: flex;
+}
+.leftdiv{
+    height: 650px;
+    width: 55%;
+    /* background-color: yellow; */
+    position: relative;
+}
+.rightdiv{
+    height: 650px;
+    width: 45%;
+    /* background-color: yellow; */
+    position: relative;
+}
+.Debasish{
+    height: 30px;
+    width: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: orange;
+    border-radius: 5px;
+    position: absolute;
+    left: 170px;
+    top: 40px;
+}
+.frontend,.iam{
+    font-size: 50px;
+    font-family: 'Poppins', sans-serif;
+    position: absolute;
+    left: 170px;
+    top: 170px;
+    color:#2779ec ;
+}
+
+.iam{
+   font-size: 50px;
+    font-family: 'Poppins', sans-serif;
+    position: absolute;
+    left: 170px;
+    top: 100px; 
+    color: black;
+}
+.experience{
+    font-weight:lighter ;
+    font-size: 20px;
+    font-family: 'Poppins', sans-serif;
+    position: absolute;
+    left: 170px;
+    top: 270px;
+}
+.hierme{
+    height: 55px;
+    width: 80px;
+    border: none;
+    border-radius: 10px;
+    position: absolute;
+    left: 170px;
+    top: 360px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: bolder;
+    color: white;
+    background-color: rgb(144, 103, 226);
+    transition: all 0.5s;
+}
+.hierme:hover{
+    transform: scale(1.1);
+    background-color: #1470f0;
+}
+.cvbutton{
+    height: 55px;
+    width: 180px;
+    border-radius: 10px;
+    border: none;
+    position: absolute;
+    left: 270px;
+    top: 360px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: bolder;
+    color: balck;
+    padding-bottom: 10px;
+    background-color:  #cac8c8;
+    transition: all 0.5s;
+}
+.cvbutton:hover{
+    color: white;
+    background-color: #03b5c9;
+    cursor: pointer;
+}
+#insta{
+    border-radius:50px;
+    /* box-shadow: 7px 9px 10px -5px black; */
+    transition: all 0.4s;
+
+    
+}
+#linkedin{
+    border-radius: 50%;
+    /* box-shadow: 7px 9px 10px -5px black; */
+    transition: all 0.4s;
+
+    
+}
+#dribble{
+    border-radius: 50%;
+    /* box-shadow: 7px 9px 10px -5px black; */
+    transition: all 0.4s;
+ 
+}
+#twitter{
+    border-radius: 50%;
+    /* box-shadow: 7px 9px 10px -5px black; */
+    transition: all 0.4s;
+   
+}
+#insta:hover{
+    transform: scale(1.1);
+}
+#linkedin:hover{
+    transform: scale(1.1);
+}
+#dribble:hover{
+    transform: scale(1.1);
+}
+#twitter:hover{
+    transform: scale(1.1);
+}
+.homepage_icon{
+    top: 480px;
+    left: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-content: space-evenly;
+    position: absolute;
+    height:100px;
+    width: 500px;
+    /* border: 2px solid black; */
+}
+/* BALL ANIMATION------------------------------------  */
+.ball{     
+            width: 380px;
+            height: 380px;
+            position: absolute;
+            top: 120px;
+            left: 100px;
+            background-image:url("C:\Users\lenovo\OneDrive\Desktop\ReactJs(12pm)\react-concept\src\assets\penguin.jpg");
+            background-size: cover;
+            /* background-position: center; */
+            border-radius: 50%;
+            animation: jumping 5s ease-in-out infinite;
+            border: 2px solid black;
+        
+        }
+
+       @keyframes jumping {
+         50%{
+        transform: translateY(50px);
+        border-radius: 40% 60% 40% 55%;
+    }
+       }
+
+       /* ABOUT SECTION CSS----------------------------------------------- */
+    .about_page{
+    height: 500px;
+    width: 100%;
+    /* background-color: yellow; */
+    display: flex;
+}
+.aboutheading{
+    text-align: center;
+    font-size: 50px;
+    color: rgb(76, 75, 75);
+    font-family: 'Poppins', sans-serif;
+}
+.leftabout{
+    width: 50%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+.intro{
+    height: 200px;
+    width: 600px;
+    background-color: whitesmoke;
+    border-radius: 10px;
+    box-shadow: 10px 10px 30px -6px black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+.intro>h1{
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+    color: rgb(76, 75, 75);
+}
+.intro>h4{
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: lighter;
+    color: rgb(76, 75, 75);
+}
+.intro>.aboutseccvdownload{
+    padding: 10px;
+    border-radius: 30px;
+    text-align: center;
+    font-weight: bolder;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    color: black;
+    background-color: rgb(144, 103, 226);
+    cursor: pointer;
+    transition: all 0.5s;
+    font-size: 14px;
+    font-weight: 600;
+}
+.aboutseccvdownload:hover{
+    background-color: #1470f0;
+    color: white;
+}
+ .rightabout{
+    width: 50%;
+    height: 100%;
+    /* background-color: red; */
+    display: flex;
+    justify-content: space-evenly;
+    
+}
+.front{
+    height: 100%;
+    width: 35%;
+    /* background-color: pink; */
+    list-style: none;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    padding-top: 150px;
+    color: rgb(76, 75, 75);
+}
+.front>li{
+    height: 30px;
+    width: 120px;
+    color: black;
+    background-color: rgb(89, 17, 234);
+    margin-left: 73px;
+    margin-top: 20px;
+    border-radius: 10px;
+    padding-top: 6px;
+    cursor: pointer;
+}
+.front>li:hover{
+    color: white;
+}
+.backend{
+    height: 100%;
+    width: 30%;
+    /* background-color: rgb(0, 255, 221); */
+    list-style: none;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    padding-top: 150px;
+    color: rgb(76, 75, 75);
+    
+}
+.backend>li{
+    height: 30px;
+    width: 130px;
+    color: black;
+    background-color: rgb(89, 17, 234);
+    margin-left: 48px;
+    margin-top: 20px;
+    border-radius: 10px;
+    padding-top: 6px;
+    cursor: pointer;
+}
+.backend>li:hover{
+    color: white;
+}
+.database{
+    height: 100%;
+    width: 30%;
+    /* background-color: orange; */
+    list-style: none;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    padding-top: 150px;
+    color: rgb(76, 75, 75);
+    
+}
+.database>li{
+    height: 30px;
+    width: 150px;
+    color: black;
+    background-color: rgb(89, 17, 234);
+    margin-left: 40px;
+    margin-top: 20px;
+    border-radius: 10px;
+    padding-top: 6px;
+    cursor: pointer;
+}
+.database>li:hover{
+    color: white;
+}
+
+/* PROJECT SECTION PAGE ----------------------------------------------------------  */
+
+.projectheading{
+    text-align: center;
+    font-size: 50px;
+    color: rgb(76, 75, 75);
+    font-family: 'Poppins', sans-serif;
+}
+.aboutproject{
+    width: 100%;
+    height: 500px;
+    /* background-color: yellow; */
+    display: flex;
+    padding-left: 30px;
+    padding-right: 30px;
+    justify-content:center;
+    align-items: center;
+    position: relative;
+    gap: 60px;
+}
+.aboutproject>div{
+    cursor: pointer;
+    height: 250px;
+    width: 30%;
+    background-color:white;
+    /* border: 2px solid black; */
+    border-radius: 20px;
+    box-shadow: 5px 7px 15px -5px black;
+    position: relative;
+    overflow: hidden;
+
+}
+.aboutproject>h3{
+    font-size: 25px;
+    font-family: 'Poppins', sans-serif;
+    color: rgb(76, 75, 75) ;
+    
+}
+.bank{
+    position: relative;
+    /* position: absolute; */
+    top: 80px;
+}
+.login{
+    position: relative;
+    /* position: absolute; */
+    top: 80px;
+   
+}
+.regis{
+    position: relative;
+    /* position: absolute; */
+    top: 80px;
+    
+}
+.regis,.login,.bank{
+    font-size: 30px;
+    font-family: 'Poppins', sans-serif;
+    color: rgb(77, 77, 77);
+    box-shadow: 0px 0px 500px 60px rgb(46, 203, 255);
+    text-align: center;
+    
+}
+
+
+ .firstdiv::before{
+    content: "";
+    height: 250px;
+    width: 442.7px;
+    background-image:url(./assets/Screenshot\ 2025-12-05\ at\ 15-32-40\ ALLICA_BANK.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    /* background-color: rgb(4, 231, 227); */
+    position: absolute;
+    top: 250px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    transition: all 0.5s;
+    
+}
+.firstdiv:hover::before{
+    top: 0px;
+}
+ .seconddiv::before{
+    content: "";
+    height: 250px;
+    width: 442.7px;
+    background-image: url(./assets/Screenshot\ 2025-12-05\ at\ 15-34-01\ Document.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    /* background-color: rgb(4, 231, 227); */
+    position: absolute;
+    top: 250px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    transition: all 0.5s;
+    
+}
+.seconddiv:hover::before{
+    top: 0px;
+} .thirddiv::before{
+    content: "";
+    height: 250px;
+    width: 442.7px;
+    background-image: url(./assets/Screenshot\ 2025-12-05\ at\ 15-34-21\ Document.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    /* background-color: rgb(4, 231, 227); */
+    position: absolute;
+    top: 250px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    transition: all 0.5s;
+    
+}
+.thirddiv:hover::before{
+    top: 0px;
+}
+
+/* CONTACT US -------------------------------------------------------- */
+.getname{
+    text-align: center;
+    font-size: 50px;
+    color: rgb(76, 75, 75);
+    font-family: 'Poppins', sans-serif;
+}
+.belowget{
+    text-align: center;
+    font-size: 25px;
+    color: rgb(76, 75, 75);
+    font-family: 'Poppins', sans-serif;
+    padding-top: 20px;
+}
+.getin{
+    height: 500px;
+    width: 100%;
+    /* background-color: yellow; */
+    display: flex;
+}
+.leftgetdiv{
+    height:100% ;
+    width:50% ;
+    /* background-color: green; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+.row {
+  display: flex;
+  gap: 20px;
+}
+.names,
+.texts {
+  padding: 10px;
+  font-size: 16px;
+}
+.leftinsiddiv{
+    height: 300px;
+    width: 500px;
+    background-color: white;
+    border-radius: 20px;
+    position: relative;
+    overflow:hidden;
+    color:white ;
+    transition: all 0.5s;
+    box-shadow: 1px 7px 30px -15px black
+}
+.leftinsiddiv>h1,h3{
+    padding: 10px;
+    top: 50px;
+    position: relative;
+    text-align: center;
+    /* z-index: 1; */
+    
+}
+.leftinsiddiv::before{
+    content: "";
+    height: 300px;
+    width: 500px;
+    background-color:#e5d017;
+    position: absolute;
+    top: 0px;
+    /* z-index: 1; */
+    display: grid;
+    place-items: center;
+    transition: all 0.5s;
+    
+}
+.leftinsiddiv:hover::before{
+    top: -300px;
+}
+.leftinsiddiv:hover{
+    cursor: pointer;
+    color: rgb(45, 45, 45);
+}
+
+.rightgetdiv{
+    height:100% ;
+    width:50% ;
+    /* background-color: pink; */
+    position: relative;
+}
+.rightgetdiv form {
+  display: flex;
+  flex-direction: column;
+  background-color: red;
+}
+
+.names,.texts{
+    height: 50px;
+    width: 265px;
+    border-radius: 10px;
+    position: static;
+    font-family:'Poppins', sans-serif ;
+    padding-left: 15px;
+    outline: none;
+    
+
+}
+.mess{
+    width: 600px;
+    height: 215px;
+    border-radius: 20px;
+    position: absolute;
+    top: 185px;
+    font-family:'Poppins', sans-serif ;
+    padding-left: 15px;
+    padding-top: 10px;
+    outline: none;
+}
+.send{
+    height: 50px;
+    width: 100px;
+    border-radius: 10px;
+    color: rgb(45, 45, 45) ;
+    border: none;
+    position: absolute;
+    top: 420px;
+    font-family:'Poppins', sans-serif ;
+    font-size: 15px;
+    background-color:#f9e800 ;
+    transition: all 0.5s;
+}
+.send:hover{
+    color: white;
+    transform: scale(1.1);
+    background-color: rgb(3, 141, 221);
+}
+/* FOOTER SECTION ---------------------------------------------------------------  */
+.last{
+    /* border-top: 1px solid black; */
+    height:330px;
+    width: 100%;
+    background-color: whitesmoke;
+    margin-top: 150px;
+    position: relative;
+    
+    
+}
+.fname{
+   font-family:'Poppins', sans-serif ; 
+   font-weight: bolder;
+   /* background-color: rgb(220, 220, 220); */
+   font-size: 40px;
+   text-align: center;
+   padding-top: 20px;
+}
+.footerbutton{
+    padding-top:40px;
+    height: 100px;
+    width: 100%;
+    /* background-color: rgb(220, 220, 220); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    padding-bottom: 30px;
+   
+}
+.footerbutton>a>button{
+    color: rgb(12, 12, 12);
+}
+.footericon{
+    position: relative;
+    
+    height: 100px;
+    width:100% ;
+    /* background-color: rgb(220, 220, 220); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+}
+#insta,#linkedin,#dribble,#twitter{
+    font-size: 35px;
+}
+.copyright{
+    height: 50px;
+    width: 100%;
+    /* background-color:rgb(220, 220, 220) ; */
+    text-align: center;
+    position: relative;
+    
+}

@@ -1,0 +1,317 @@
+import Card from "./Card";
+
+const Mainpage=()=>{
+    const cricketPlayers = [
+  {
+    id: 1,
+    name: "Virat Kohli",
+    age: 36,
+    specialization: "Batsman",
+    team: "India",
+    jerseyNo: 18,
+    profileImg: "data:image/jpeg;base64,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",
+    matches: 550,
+    runs: 26000,
+    wickets: 8
+  },
+  {
+    id: 2,
+    name: "Rohit Sharma",
+    age: 37,
+    specialization: "Batsman",
+    team: "India",
+    jerseyNo: 45,
+    profileImg: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlAMBEQACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAACAQMEBQYHAP/EAD0QAAIBAwIEBAQDBgQGAwAAAAECAwAEEQUhEhMxQQYiUWEycYGRFKGxByNCUmLBM4LR4SRTcpLC8BUWQ//EABsBAAEFAQEAAAAAAAAAAAAAAAEAAgMEBQYH/8QANBEAAgEDAgQDBwMEAwEAAAAAAAECAwQRITEFEkFREyJhBnGBkaHB0RQyQjOx4fAjQ/Ek/9oADAMBAAIRAxEAPwDoiwca7bZrQcsFNIeW0jx5jQc2O5UEtrCO9N52LlQbQxHYUk2HCGDCFb2o5Bgh6rd2+n2Ut3csFiiUsfX5UObAVHLOIa34y1TV3eK6kRbQuStui4HXbi9dsVVlUcizGCiZ5rhiOAjhHypo4ftbG9vpAtlayzMe6DINNcktwpN7CwvqGjXbJNzLWfur7Yp0ZJ7AlFrc7F+zLxNLrOnyw3kqtdWxAYdCVPQ/qKmhqQzWDb8zapUiPIJko4BkEuQKWBBK2RSEC6qewo5YCLcoDgLTkwMjGPHWnDQTSET43IXY01oKYRkb1oYDkHmtSwLLDWQnvSwHIrMcbmhgJiv2quo8KyK7FcyJwnJ3bPT9ftntUVXYkp7nINH0W71eRhbDhQEBnPQVTnUUNy3Tpuexv9H8C6bbqDeO1zIOudlqrKu3sWo28VubXT7e1s04LWCOFfRRimKTe5I4pFD+0fS7a/0CSfkrz4SGVwNx61NTlyshqxzFmZ/ZdFJH4lR0+F7aQN9CtXqL8xQqrETsJ6bVbK4PFikNDUhhg0hwey9DQEJkt0pAGZgQlFAZGJzT0NBxSETWThoZCIBmgIMCkIUYFAIh3pCKfxhoqa14eurTBZ8cceDghxuKjqaofT3Oc+CFRdFePHBJDO3Oztg+9ZVaLbwa9tLETQWuvaYZTFFcxs42BB2z86rtOO5ZjJSejIOseMJ9Pm5aW6J6NKDk++B2p9NZI6suUsdF11NXj5N0olWVceWEqv3ovygj5luRfDdrH4f8W38JjLQhIxER/AjsBn5A4Bq1G48PDfXQq/pnW5op4xqdGbatJGYMvjtRABxYoiCV6QhxZMUMBFLBhg9KWBDZRDRBg9wJSEOO4akkBg5ogFzQCOIAetBhQ5hKaOEPD2NIRzLxPpLTatq1tpsa8TzxysjbLlkx0HXpWdcNcxp20XyFNYeFbu2vre4vJ1Vg/ljXAz7YHaqsp58qLcKTi8tm01bS7O7txc3NuJuWvmx1GO9RttbEmFJ4Y5o7abywLTAUDAPelGSFODwQL0rc+M7HlyAp+GbjIPXhbYH71Ny82PeQRm4yeOzNvIAGOPWtpGGNGnAPbUhCZUUgCM4pBEMlIGROOkI8W96QglOacAIUBBcWBQCe5h7UhCcbetDAshKxpNByZnxnNFp8kd8ziISR8pnHdgcr+Ras+8p5jlGhZVcSxI5rrviOaS8ZLOUpIF4RKW2AI6iqlOj1kXq1y+blgPWVnrt/yZZNSOEGUVcZOfbOfvTlyLZDVGrLVyIzX2q6HqmbwkB1LAcWc/PG1FwjNaDHUqU5YlsaPwJdx3HiGyEg5pYNxt1wT0/OpqME5YZBVqNLKOsSoD2rQTM/AzyTRyDAnINLIMDbQMelHIsAm0c75o8wMAG2fNLKFgcS1buaGQ4H1tlA3O9LmDgj4xTyMHekEIA4oCFAoCPUghikIrPEekR63pE9jIeEuMo38rDcGmTjzRwPhLleThN4l3oWsvb31rypohw8LdCOxB7j0NUZU/4suwq4fMiSddvWmx+NkEQG3DgfnUXhrsTu5qP+WhCvrmS8mE0js5PlUE9PapIxUVggnJyeTeeCLYWEAkJ/4jCsH/lI3FQ+M1PQtRoLw3k32l+ILi4e7N1bRci3h5nNRsFiOoIOw+9TwuuafKypdW8aNCVbsaCCWOaON8NEZEDqsi8JwRmn/qI5wyNUJSgpLZj/AChnGd/SpVVi+ox0pLXABixmn5GYGmWjkA2flThp7ixSEJzaWBZItSkZ4CgEWkIWgEUCkINVoMOBxYeLpTWx2DL+P9G07VNLENwmb3DNbSgboVUk7+mB0+VVataOH6FmnRknFP8Ak8I4jNphDeWQ5GwyKg8XQsOiT9N0zhkV3BcjpnoKiqVcktOgbCxk5cXCh3A+9VHLGWzQjBvEUaFpFsrO20zjQXFwRNOr42jByFx/Vtt6AetSQ54UZV+XV/Repn3Ph3V5CxT8sdZevp8zUafrAuI2imlW2kjO4WPijZfdO30qCld8+knh/NfI0a1lyPMFzJ+uuff+S0tbqO5jPIlinKnBW3Yrj/I+1WoTjNeVp+78MpVKc4PzJr3/AJQ8sqs/K35gGeWy8L49Qp2P0qWNRp4T1Ip0k1lrTvv9d0C2Dg8QIb4W9T6ex9qs07lPSRVqW7WsegBUVbKoBRD1NLIAeVH60csGCEDUowKgIXFAQQFAI4q0gofSM8JY4x6k43qGpVjFZZLTpSm8IZvLuG1jZpZlwoLFVOem/QdT88D2NZte7SWcmrbWTcsRRyu88SczxMks6F1iJWWQuWYhhgqPkD+VW7fhVT9O7iby5Lb0f3RW4nxWNKpGlRjpTln34TT/ALkHWdCe2uswHmwy+eKRNwwPQ1k87pPw6m66913Nfw4V4KtQ1i/p6DKadcpjiHAnck4/Wo/GhLZj1bVV0x8jQ24t9K07/wCQvFR36QQk/wCIw9f6R3+1T2lF3U9FpnT1f4KfFLxcPp4T/wCR7enqZG7vpr6/NzPIWaVjls96761toUKfLu3ucQ3LWWddyZYa/qNjIP33OVeiy79O2etUrvgVncZajyy7r8Gva8buqKSb5o9n9ma/RNcttRkkjhJjmdOLlsd8juPUVxd/wuvYy82sXs1/uh1lnxGjewXL+5brt+TTafquZBaXrZgA4Ulxl4j2INV6FzlqFTbv1Q+4s8J1KS16roy84j++FwPOmBcEdGX+GUf3q9ndS6b/AGZmY1Th12+8WKIySyOcOpwf9a0Laq2uWW6KFzSSalHZgtFjvVpMq4GzHv1o5BghCpBgtAQYpBDUegoBFuJ0tIOc4yc4Ue9Ury58GHqX7K0dxPHQyOteKLe1RILyWWWVhxiNRnA9+1ULTh95xCPNH9vdmrc3tpw+eHv2Ri9b8Q3WoAxxkW8J24EO7D3NdRZcCt7bzVPNL6fD/Jzt5xutX8tPyx+r+P4KKPbcnGetbOEYzeTRaHrsUEBsdU42tGzwsBloSe49vUfaudv+DOtJOkvdtp/g0uGcTqWM8bwe6IVu2kQ6qLiZ7q4t0OUTAz9yasO2v6lsqTxFvdrt6JJYz1Ln6qxp3DrRzPqk+/q8gavqs2q3BkcBEUcMUa9EUdAKtWHD42q7vp6GNcV6lxVdWo8tleiPJhF+MsAu/etGUlGLb6akcVlpDsqlZSrY4lYqcHI4h1pQmqkFNdRsouDcewWnXD2WqWk8bcJWQZ+R2I/Oqt/RjXt505dvr0LnD60qVxGS7nRuL96xPXNeUnp+PKsGp0u/MtiJ3PHNZZ4xjd4DsR74rVoVXKnzPeO/uMK5oKFTkW09vSRNkkWCZF5qsRlRvuY+qk/Tb6VYVRU5p59Ph0KvhurBrH/vUkSDrWwjHYyRvThpX5qUjCFIQooBHo9zQYUVGvXIaXlZ8qDGPfvXL8Rq89VrojreGW/JRT6s5Rr/ABDWrjiH8Q39Rjau54DUUuHU8dMr6s5Lj1NxvqmeuH9ESfD3h+612aZomSK2tk47idztGu/36VeubqNDGdW9kZlGi5+5FpdeDRBa3Ey6mjNHC8qJyiBIEYht8+UZGAT1PSq0b9ykly9UvmSytcRbyZH1+daJVYgpBCj64pLsCRo9B0ppnWCG3t5bySIzNzx5IkzgZHqdv+4VjXt2k5ScuWEXjTRt9df92NG3o6JYy3/Yj65p0lvPcxywRxTRDjbkDyFOxH3/APTStLlxlHzOUJad8Br0cxemJL6lBNvG2PiXfateezKENJG/0+9/E26y5ySFP1xvXlF7RdC6qU+zfy6HqtpU8a3p1O6yXFndS27FoJChZeWT6g9ahhUlDWLwNrUo1FiSyStOkzN13Kfqakpy1Ia8fL8TSWMxlg4G+OPY59O1dDYVueHK90czf0eSpzrZjpG9aBnlcRvUpGeFIQa0AjqsEUsegGajqy5YORLShz1Ix7syd9O0srO5yzbmuKqTc5Nvqd5RgoxSXQw/iuLhuIrgfxDgY/Lcf3rrfZa8/fbv3r7nN+1Fo2oXK9z+xZ+Adas9LEsV1Oc3Uijl4wo4ejO3oScYAPr2Fb99RnVSlFbHMW81DRl3421n8Xp0trDHPLNdSL5AOJExhiwAzknYbk4A2xmq9jRUaik2kkPuKjccJanOPatwzwM4lGe4pvUPQRW4Wz6GjsHGTW6FqjRzRXNvc28N0kawyJPssiAjcH5Y226VhXdq05wlByg3nTXXs17+xo0KyaUuZJrQi6vqHGszTzpc3tygWQxH93EmBsPn0+lS21o3OPlxCG2d3v8ARfcbWrpRaTzJ7/73M0QQeHI26E9x6VqMpJrc0Phm6PJaJtvP0+QH+9cB7SUuW858bpfg9D9narqWXK/4tr7/AHNbGwKDFYCNeSwzS+Ekia7uXkbDACNDgeXPf74+9aPD1FzbbMbikpKnCK23Le7keKOOeUYaOXlSNj4ge/0/tV/xXTam+jwzMVKNVSpx6rK9Az1rXWxkMr2x6ipSPAm3rSEGuPWgLAs+Pwsu4+E1Xun/AME/cW7Nf/RD3mSnXJwc7dxXGtHcwZQeJbTm2EmACyjiGKt8OuXa3UKvr9CO9oK6tZ0sbrT3mf8ADerWdgplubNZ5+MNE/Dng65wc7fY16POE6yXLLC/v2PM04wb0LSbxbchybK2jhQls5YknOc9OHuSd6MbGOPM2xrrv+KM47gtxHhGSTtsN6ursV2mL+FuZOB47aZ1/mWMkUyU4rdj4wk1se/DXHAZlglMWMl+A8I+tKU4p8udRKEms4E4JRbrKYnCb8L42O+OtBVYvy51QfDlo8aM9HNxNwk7/rT1LOhG4Y1AkKPkHqOxoPEtGGKcdT2h3bx6xFEW8shKnP5f3rk/aKj4lNT6xOs9nK7p1/D6SOi2j8SjNcWjtJotLGV4l44mZHJJytS05OLyilWgpaNaF9NfC801Y52YzL8JAwD8/U1fnW8Slyyeplwt/Crc0dmTLKdZrWNiwJAwa2LOup0VlmNe27hWeEVgz3Jq8UtAh7GhkWguT60si0PBTIjqz4HCTv7CoLr+jLPYs2n9eLXcpJNzjGG/WuROzj3K7UIw0LDfON6Y9CzSbyczkCwXU0Wfgc4Ar0jg1fxbOLZ51xih4V7OK23NPodjY3WkpdvCGkVjxlmPZs9M4+HH51Xu+I3FO+hQWkZLTvn3ktrw+hUsp13rKPT0Lj8BBFepPaBYHRChVfKD/vkfWubfGK9W2q0K0vN0fqt0dCuD0KVenWpRzHqt9H1Hp7hIdL/FOhbhYqwHXCuUPY+hNSztP1d/4Lm1zRT078qIKd1+ksnVhFaSa+HMwLiFU8P6kFXHLjlbHoxBOPuamo1ZTvbWcnrhL5NobWpRhb3MIrTOfg0mNNpqnSo7Y5PDEozjvj4vQb7496gq3c4cRnexekZY+GzJqNrCpYQspLWUW/jujDXFu0btw7OpIK+hrvNJpTh1OH1jJwnuhstzk32kXrRyprHUSjyv0IUchi1O2mf+GQb/AJVg8VpynRkja4VUVO5g/U6fYOOVntiuA5Xk9Dm0BeeJ7OyxHb/8RKBjCHyg+5/0roeH+z9zcYnU8kfXf5fk5q/43b0Mxh5pem3zK+w13XL294rVeYAf8EJ5PrXQV+E8MtqLhPfv/LJg0eJ39xWUoLT6Y95t7e5u2hVvwXJLDLRvKMqe/SuchYV8eV4RtVLy3z5tX3Rbcj3raOa5heR75pC5j3IpC5ik8X6hLoukrcQKjPJKI/P0GQT/AONPp2UbyXhTeFu/oSwvHa5qJZey+ph//uF6Tl4IXHzIp8vZa1a8s2vky1D2krLeC+oZ8XK68M9mDnqVfNUqvsnL/rqr4ov0faeP86b+DMnrEgnumvoIXS1d+Vlv5wMkfYirfDberYp0Kv0KPFbqleVFVpLp1LzwbdB1nsyCynz8KjJI6H9R+dQ8epSlCnXp7xfQk4HVhGdShUeFOPXuXY1KOCCIXE8Qk4hHMCwJ4hkE+vXJ+tUavCatWrcKMNJLMX674+rL9PidOlRoSlLWOkl6f40HBqul/hJIp5o2Qu5KleIHLE+h239KnqcL4i6sK1JJSUUn8sFaHErDw50quXFyb+uRiDxBpsgu7eaciKfIyUbJBUAkbfPrin0+C3VN0Gmm45b+LyMrcWt6kayw0pJJfBYGrjxPZx3EUSoZI8kO4BBUdsAjemU/ZtyhN1353tjYkqe0OJx8FeRb9yh1e4tbq9MlmzeccTErgcXT9MV0HDKNahbqjWeXHZr6GFxKtSr3Eq1JYUt16lVcA54u471bnF7lODINyAxDE4wckCqFzDxI6luhJwehavq13eKIhKeWdgkZ61TtLCys14zw33f2NK74ld3r8NaLsvuyz0vSxIQ90cL2QH9agu+OzfloLHqyS14PD91Z59OhttIiS3VBEoRRvgVi88py5pPLNSUIxjyxWDVCPiAIGxFbCeUmc9LSTRO4KWSPkCC0Mh5BSvpSyLkK3xDEjaW7SRq5Rgy8Qzg9NvoTUNd5pssWkcVUYqNYnl/wozvvlRWTLRnQRSaH7my0+WA860hJG/wAH8qnpXdem/LN/Mhq21Ka80UQNR8LfiP2dvJYxs0yXT3vBnJ4R5Tj/Ko2rapXE6uJVHqYNekoVHGGxzaIjhHQ5rVpSwilJMmwqcBsYx0q5BaZK8mPo/8ACelSxZG87gyxEk4JpsoZ1QYzPKyzKEnwHHQ0U1JcshNOOsRp4pYt183saZKm47D1OMtxRKsoI6MOuaKmp6AcXEh3EZ3xVStTJ4SC0lnS5Mf/ADBgfOsK9ovl5uxq2VTEuXubiwhARQeInFYstzehsX9m/LUd/QUYjZs2FieOzhb1UVrUpZgjnbhYqyLIxmiA8Iz7UhHuWaQit8SDg0W5fHwjP51FV/aya30qIwlpgLgLuepzWbKJuxYVxzeBuFTjHzpqQWzbeHI8eH7IKP8A8RkEfPNa0NIIwK2XUkcO8UWsGn+JdStrSMtFFOyouNl9vvmtuhPEVplmfNZZD5pVRzGAP8o7VfU2l5ivy5flEEoO4Bx8qXPkPIPxzrjBzipYz0IpQfQV0WRdjRaTEm47g85k8s30amqbjpIPKpaxG7hA/mXH/UKbOKlqh8HjRkZpSNpDj+qq0p40kTKPVF14e07ib8S4DZ2Q/qa57idxr4cWbfDbfTxJI1ttHwnArINfOCfxpGA3anIY02zX6aSljArbHhzitOksQRg3GJVZNFxxe9OGHuOkI8HpCIWusp0a94l4hyW2+lNn+1j6f70cutJWEm58tZ0jcpsvIVDgE/SotiR6lpp2qNptvPbzzpFEUYwyyfDG+O/tV6zqc0lTepm31HEfFj8Tj+rvdT3k0hkR2kcl5E3Lnuc11rpVNOVY/uc5Bx/lqyCqcvdkbPqRmnKHL+5D287Dqyr2cfapFOPcY4McDA+hpyaY1xYp4gPhIotgwAXbHYjuCaY5dByiMM0iH92oUepaoHKaehKop7h2UD390kDRrg/EVPaqd5cunTbkizbW/iVFFM3drbrbxooXHCMVykpOTyzp4pRWEPrIEOe1MyPLfQNMfU7pZZlItYzlv6j6f61ZoU3N5exQuq/IsLc2wiX0rRMgMTR9zTRZQvNQ9CKQsihx6ikERwkqNHIAUYEMPUGljIc4OTapaPpGqy2crAqG8rk9V7Vn1YOLNehVU0WdlcZjVfTvUGC0SbpVubZ0bcMpU/anU5unNSXQbOKnFxfU5zJEY5XR/iRipr0WjUVSCkuqTOIrQdObh2E4amyRZEMMbYDKPnQaT3HKclsNPbQ8ec4PzxUbhTbySKrLAgt0OwwceoG9Hwoh8VhKpA8vCvtw0lBR2GtrqAZMbMVz7A1G5LqOUX0NHoNhJDEZ58B33AxjA7CuN4neePVwn5VsdRw+1VGnl7stXYb+1ZbNI9p9vNqF8lrACWY5z2A7mnU4ObwiKtVVNZZ0vT7VbKzit4xsi7kdz3rTpx5YqJh1Z883LuSM08iIpQe9NFgJUHvSEGFHvSEDIeCJ3HVQSM06C5pJMEnhZOHa9qFxJq0lwzDjlkPF6da2OI21P9NHTZFfhteaqv1LbS55OEDOdu9cpJJM6eDbRe2cjE/nTWh6M54stYodSV4wRzUDMOxPrXV8CrTnScJbI53jFOMKikupSnbpW8YotFaiAdQy70pJBiyHJlD5WYZ96rvRliOog4v52+9Nec7heOxa6LbRS38auuQN8etZ3Gajo26UOpe4ZTjUrZl0NYwAXauOOnRBumK4xTQyNp4GgjjilcIC7xIxY9fjkGPl5RWrRpRjSUluzDuqspVnB7I1fapCuJSAf//Z",
+    matches: 480,
+    runs: 19000,
+    wickets: 9
+  },
+  {
+    id: 3,
+    name: "MS Dhoni",
+    age: 43,
+    specialization: "Wicket Keeper",
+    team: "India",
+    jerseyNo: 7,
+    profileImg: "data:image/jpeg;base64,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",
+    matches: 538,
+    runs: 17000,
+    wickets: 1
+  },
+  {
+    id: 4,
+    name: "Sachin Tendulkar",
+    age: 51,
+    specialization: "Batsman",
+    team: "India",
+    jerseyNo: 10,
+    profileImg: "https://i.pravatar.cc/150?img=4",
+    matches: 664,
+    runs: 34357,
+    wickets: 201
+  },
+  {
+    id: 5,
+    name: "Jasprit Bumrah",
+    age: 31,
+    specialization: "Bowler",
+    team: "India",
+    jerseyNo: 93,
+    profileImg: "https://i.pravatar.cc/150?img=5",
+    matches: 260,
+    runs: 350,
+    wickets: 400
+  },
+  {
+    id: 6,
+    name: "Ben Stokes",
+    age: 33,
+    specialization: "All-Rounder",
+    team: "England",
+    jerseyNo: 55,
+    profileImg: "https://i.pravatar.cc/150?img=6",
+    matches: 350,
+    runs: 10500,
+    wickets: 320
+  },
+  {
+    id: 7,
+    name: "Joe Root",
+    age: 34,
+    specialization: "Batsman",
+    team: "England",
+    jerseyNo: 66,
+    profileImg: "https://i.pravatar.cc/150?img=7",
+    matches: 430,
+    runs: 18000,
+    wickets: 45
+  },
+  {
+    id: 8,
+    name: "James Anderson",
+    age: 42,
+    specialization: "Bowler",
+    team: "England",
+    jerseyNo: 9,
+    profileImg: "https://i.pravatar.cc/150?img=8",
+    matches: 420,
+    runs: 1200,
+    wickets: 950
+  },
+  {
+    id: 9,
+    name: "Kane Williamson",
+    age: 34,
+    specialization: "Batsman",
+    team: "New Zealand",
+    jerseyNo: 22,
+    profileImg: "https://i.pravatar.cc/150?img=9",
+    matches: 410,
+    runs: 17000,
+    wickets: 35
+  },
+  {
+    id: 10,
+    name: "Trent Boult",
+    age: 35,
+    specialization: "Bowler",
+    team: "New Zealand",
+    jerseyNo: 18,
+    profileImg: "https://i.pravatar.cc/150?img=10",
+    matches: 360,
+    runs: 800,
+    wickets: 540
+  },
+  {
+    id: 11,
+    name: "Babar Azam",
+    age: 30,
+    specialization: "Batsman",
+    team: "Pakistan",
+    jerseyNo: 56,
+    profileImg: "https://i.pravatar.cc/150?img=11",
+    matches: 300,
+    runs: 13000,
+    wickets: 5
+  },
+  {
+    id: 12,
+    name: "Shaheen Afridi",
+    age: 24,
+    specialization: "Bowler",
+    team: "Pakistan",
+    jerseyNo: 10,
+    profileImg: "https://i.pravatar.cc/150?img=12",
+    matches: 220,
+    runs: 500,
+    wickets: 360
+  },
+  {
+    id: 13,
+    name: "AB de Villiers",
+    age: 40,
+    specialization: "Batsman",
+    team: "South Africa",
+    jerseyNo: 17,
+    profileImg: "https://i.pravatar.cc/150?img=13",
+    matches: 420,
+    runs: 20000,
+    wickets: 12
+  },
+  {
+    id: 14,
+    name: "Jacques Kallis",
+    age: 48,
+    specialization: "All-Rounder",
+    team: "South Africa",
+    jerseyNo: 3,
+    profileImg: "https://i.pravatar.cc/150?img=14",
+    matches: 519,
+    runs: 25534,
+    wickets: 577
+  },
+  {
+    id: 15,
+    name: "Glenn Maxwell",
+    age: 36,
+    specialization: "All-Rounder",
+    team: "Australia",
+    jerseyNo: 32,
+    profileImg: "https://i.pravatar.cc/150?img=15",
+    matches: 360,
+    runs: 10500,
+    wickets: 190
+  },
+  {
+    id: 16,
+    name: "David Warner",
+    age: 38,
+    specialization: "Batsman",
+    team: "Australia",
+    jerseyNo: 31,
+    profileImg: "https://i.pravatar.cc/150?img=16",
+    matches: 430,
+    runs: 19000,
+    wickets: 4
+  },
+  {
+    id: 17,
+    name: "Steve Smith",
+    age: 35,
+    specialization: "Batsman",
+    team: "Australia",
+    jerseyNo: 49,
+    profileImg: "https://i.pravatar.cc/150?img=17",
+    matches: 410,
+    runs: 17000,
+    wickets: 30
+  },
+  {
+    id: 18,
+    name: "Pat Cummins",
+    age: 31,
+    specialization: "Bowler",
+    team: "Australia",
+    jerseyNo: 30,
+    profileImg: "https://i.pravatar.cc/150?img=18",
+    matches: 280,
+    runs: 1200,
+    wickets: 420
+  },
+  {
+    id: 19,
+    name: "Lasith Malinga",
+    age: 41,
+    specialization: "Bowler",
+    team: "Sri Lanka",
+    jerseyNo: 99,
+    profileImg: "https://i.pravatar.cc/150?img=19",
+    matches: 340,
+    runs: 800,
+    wickets: 546
+  },
+  {
+    id: 20,
+    name: "Kumar Sangakkara",
+    age: 47,
+    specialization: "Wicket Keeper",
+    team: "Sri Lanka",
+    jerseyNo: 11,
+    profileImg: "https://i.pravatar.cc/150?img=20",
+    matches: 594,
+    runs: 28000,
+    wickets: 0
+  },
+  {
+    id: 21,
+    name: "Hardik Pandya",
+    age: 31,
+    specialization: "All-Rounder",
+    team: "India",
+    jerseyNo: 33,
+    profileImg: "https://i.pravatar.cc/150?img=21",
+    matches: 260,
+    runs: 5400,
+    wickets: 160
+  },
+  {
+    id: 22,
+    name: "Ravindra Jadeja",
+    age: 36,
+    specialization: "All-Rounder",
+    team: "India",
+    jerseyNo: 8,
+    profileImg: "https://i.pravatar.cc/150?img=22",
+    matches: 430,
+    runs: 6800,
+    wickets: 520
+  },
+  {
+    id: 23,
+    name: "Shakib Al Hasan",
+    age: 37,
+    specialization: "All-Rounder",
+    team: "Bangladesh",
+    jerseyNo: 75,
+    profileImg: "https://i.pravatar.cc/150?img=23",
+    matches: 440,
+    runs: 14000,
+    wickets: 630
+  },
+  {
+    id: 24,
+    name: "Muttiah Muralitharan",
+    age: 52,
+    specialization: "Bowler",
+    team: "Sri Lanka",
+    jerseyNo: 8,
+    profileImg: "https://i.pravatar.cc/150?img=24",
+    matches: 495,
+    runs: 1260,
+    wickets: 1347
+  },
+  {
+    id: 25,
+    name: "Chris Gayle",
+    age: 45,
+    specialization: "Batsman",
+    team: "West Indies",
+    jerseyNo: 333,
+    profileImg: "https://i.pravatar.cc/150?img=25",
+    matches: 480,
+    runs: 19500,
+    wickets: 167
+  }
+];
+
+    return(
+        <div className="mainpage">
+          {
+          cricketPlayers.map((player)=>{
+            return <Card key={player.id} data={player}/>
+          })
+          }
+        </div>
+    )
+}
+export default Mainpage
